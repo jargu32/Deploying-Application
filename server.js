@@ -34,7 +34,7 @@ app.get('/', (req, res) => {
 </head>
 <body>
   <h1>My Express App</h1>
-  <p>Server is running.</p>
+  <p>${greeting}</p>
 
   <h3>Endpoints</h3>
   <ul>
