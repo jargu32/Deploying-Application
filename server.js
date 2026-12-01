@@ -1,4 +1,4 @@
-// Practice 11: Deployed RESTful Express Application (built on Practice 9 & 10)
+// Practice 12: Enhancing Deployment with Environment Variables (built on Practice 9–11)
 
 // Import the Express framework
 const express = require('express');
@@ -8,6 +8,9 @@ const app = express();
 
 // Use the cloud platform's assigned PORT, falling back to 3000 locally
 const PORT = process.env.PORT || 3000;
+
+// Read environment-specific greeting with a fallback default
+const greeting = process.env.GREETING || 'Hello from your deployed app!';
 
 // Middleware to parse incoming JSON request bodies
 app.use(express.json());
@@ -67,10 +70,10 @@ app.get('/', (req, res) => {
 
 /**
  * GET /api/message
- * Returns a JSON response with a welcome message from the Express API.
+ * Returns a JSON response using the GREETING environment variable.
  */
 app.get('/api/message', (req, res) => {
-  res.json({ message: 'Hello from your first Express API!' });
+  res.json({ message: greeting });
 });
 
 /**
